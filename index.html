@@ -6,17 +6,21 @@
   <title>Creative Portfolio — Nurul Syahira Afzanizam</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;
-      --grid-line: #ececec;
-      --ink: #0f0f0f;
-      --muted: #4a4a4a;
-      --green: #b4d493;       /* Exact sage green from your PDF */
-      --green-soft: #e2f0d4;  /* Soft tint for tags & shadows */
-      --green-deep: #7fa658;  /* Deeper accent border */
-      --card-bg: #ffffff;
+      --bg-cream: #f8f5f0;
+      --bg-blush: #f4eef0;
+      --surface: #ffffff;
+      --ink: #1a1818;
+      --muted: #524d4d;
+      --border-soft: #e2dcd5;
+      --folder-pink: #ffb7d5;
+      --folder-peach: #ffaa75;
+      --folder-blue: #99c7ff;
+      --folder-green: #b9ec79;
+      --selection-blue: #6aa9ff;
+      --selection-bg: rgba(153, 199, 255, 0.25);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,13 +28,10 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
+      background-color: var(--bg-cream);
       color: var(--ink);
-      line-height: 1.55;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 38px 38px;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
 
     /* Top Minimalist Nav */
@@ -38,25 +39,25 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(248, 245, 240, 0.92);
       backdrop-filter: blur(8px);
-      border-bottom: 1.5px solid var(--ink);
-      padding: 0.9rem 6%;
+      padding: 1.15rem 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      border-bottom: 1px solid rgba(26, 24, 24, 0.08);
     }
     .logo {
-      font-family: 'Anton', sans-serif;
-      font-size: 1.35rem;
-      letter-spacing: 0.03em;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: var(--ink);
       text-decoration: none;
-      text-transform: uppercase;
     }
     .nav-links {
       display: flex;
-      gap: 1.25rem;
+      gap: 2rem;
       list-style: none;
     }
     .nav-links a {
@@ -65,199 +66,353 @@
       font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      transition: background 0.2s;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s;
     }
     .nav-links a:hover {
-      background: var(--green);
+      opacity: 0.6;
     }
 
-    /* Editorial Cover Hero */
+    /* Hero Section (Matching Reference Layout) */
     .hero {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 4.5rem 6% 3.5rem;
+      padding: 4.5rem 6% 4rem;
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 3rem;
       align-items: center;
+    }
+
+    .hero-left {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .title-stack {
       position: relative;
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding-top: 1.2rem;
     }
-    .hero::before {
-      content: "";
+
+    .script-overlay {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 5.5vw, 4.4rem);
+      color: var(--ink);
       position: absolute;
-      top: 2rem;
-      left: 2%;
-      width: 320px;
-      height: 320px;
-      background: var(--green-soft);
-      border-radius: 58% 42% 65% 35% / 45% 55% 45% 55%;
-      z-index: -1;
-      opacity: 0.85;
+      top: -0.35rem;
+      left: 0.35rem;
+      transform: rotate(-7deg);
+      z-index: 2;
+      pointer-events: none;
+      text-shadow: 2px 2px 0px var(--bg-cream);
     }
-    .cover-title {
+
+    .display-title {
       font-family: 'Anton', sans-serif;
-      font-size: clamp(4.2rem, 8vw, 6.8rem);
+      font-size: clamp(4.2rem, 8vw, 6.4rem);
       line-height: 0.92;
       text-transform: uppercase;
       color: var(--ink);
       letter-spacing: 0.01em;
-      margin-bottom: 1.25rem;
-    }
-    .name-pill {
-      display: inline-block;
-      background: var(--green);
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 0.95rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.45rem 1.25rem;
-      border-radius: 999px;
-      margin-bottom: 0.65rem;
-    }
-    .subtitle-line {
-      font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 1.35rem;
-    }
-    .hero-bio {
-      font-size: 0.98rem;
-      color: var(--muted);
-      max-width: 540px;
-      margin-bottom: 1.75rem;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 0.75rem 1rem;
-      border-left: 3px solid var(--green-deep);
-    }
-    .btn-group {
-      display: flex;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-    }
-    .btn {
-      padding: 0.75rem 1.5rem;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      border: 1.5px solid var(--ink);
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 4px 4px 0px var(--ink);
-    }
-    .btn-primary {
-      background: var(--ink);
-      color: #fff;
-    }
-    .btn-accent {
-      background: var(--green);
-      color: var(--ink);
     }
 
-    /* Scrapbook Portrait Frame */
-    .portrait-frame {
-      position: relative;
-      background: #fff;
-      border: 2px solid var(--ink);
-      border-radius: 18px;
-      padding: 0.75rem;
-      box-shadow: 8px 8px 0px var(--green);
-      transform: rotate(1.5deg);
+    .hero-tagline {
+      max-width: 390px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      line-height: 1.55;
     }
-    .portrait-frame img {
+
+    /* Selection-Box CTA ("LET'S CONNECT" with corner nodes) */
+    .selection-cta {
+      position: relative;
+      display: inline-block;
+      background: var(--selection-bg);
+      border-left: 2px solid var(--selection-blue);
+      border-right: 2px solid var(--selection-blue);
+      padding: 0.5rem 2.2rem;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      margin-bottom: 1.5rem;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .selection-cta:hover {
+      background: rgba(153, 199, 255, 0.42);
+      transform: translateY(-2px);
+    }
+    .selection-cta::before {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--selection-blue);
+      border-radius: 50%;
+      top: -4px;
+      left: -4.5px;
+    }
+    .selection-cta::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--selection-blue);
+      border-radius: 50%;
+      bottom: -4px;
+      right: -4.5px;
+    }
+
+    /* Social Icon Strip */
+    .social-row {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: center;
+      align-items: center;
+    }
+    .social-row a {
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .social-row a:hover {
+      transform: translateY(-2px);
+      background: rgba(26, 24, 24, 0.06);
+    }
+
+    /* Hero Right: Desktop Folder Collage Portrait */
+    .folder-stage {
+      position: relative;
+      max-width: 360px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+    .portrait-card {
+      background: #cfe3f7;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/4.3;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+    }
+    .portrait-card img {
       width: 100%;
-      aspect-ratio: 3/4;
+      height: 100%;
       object-fit: cover;
-      border-radius: 12px;
       display: block;
     }
-    .sticker-tag {
+
+    /* Cute OS Folder Icons */
+    .os-folder {
       position: absolute;
-      bottom: -14px;
-      left: -14px;
-      background: var(--ink);
-      color: #fff;
-      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--ink);
+      z-index: 3;
+      transition: transform 0.2s;
+    }
+    .os-folder:hover {
+      transform: scale(1.08) rotate(-2deg);
+    }
+    .folder-shape {
+      width: 58px;
+      height: 44px;
+      border-radius: 7px;
+      position: relative;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+    .folder-shape::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 0;
+      width: 24px;
+      height: 8px;
+      border-radius: 5px 5px 0 0;
+      background: inherit;
+    }
+    .folder-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      transform: rotate(-3deg);
+      margin-top: 4px;
+      background: rgba(255,255,255,0.85);
+      padding: 1px 5px;
+      border-radius: 4px;
     }
 
-    /* Stats Strip */
-    .stats {
-      max-width: 1120px;
-      margin: 0 auto 2.5rem;
-      padding: 0 6%;
+    .f-top-left { top: 0; left: -6px; }
+    .f-top-left .folder-shape { background: var(--folder-pink); }
+
+    .f-top-right { top: 6px; right: -8px; }
+    .f-top-right .folder-shape { background: var(--folder-peach); }
+
+    .f-bot-left { bottom: 38px; left: -14px; }
+    .f-bot-left .folder-shape { background: var(--folder-blue); }
+
+    .f-bot-right { bottom: 32px; right: -12px; }
+    .f-bot-right .folder-shape { background: var(--folder-green); }
+
+    .folder-caption-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.85rem;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      position: relative;
     }
-    .stats-grid {
+    .pixel-cursor {
+      width: 22px;
+      height: 22px;
+      transform: translateY(4px);
+    }
+
+    /* Band 2: About Me (Retro Browser Window + Script Intro) */
+    .about-band {
+      background: var(--bg-blush);
+      padding: 4.5rem 6% 3.5rem;
+      border-top: 1px solid rgba(26, 24, 24, 0.06);
+    }
+    .about-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .browser-window {
+      background: #1c1c1e;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.12);
+      border: 1.5px solid var(--ink);
+    }
+    .browser-bar {
+      background: #2c2c2e;
+      padding: 0.6rem 0.9rem;
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .browser-body img {
+      width: 100%;
+      aspect-ratio: 4/4.4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-text h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 5vw, 3.8rem);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 1.1rem;
+      line-height: 1.65;
+    }
+
+    /* Dark Brand/Publication Affiliation Banner */
+    .brand-bar {
+      background: var(--ink);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 6px;
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand-bar span {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.06em;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    /* Key Metrics Strip */
+    .stats-strip {
+      max-width: 1060px;
+      margin: 2.5rem auto 0;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1rem;
     }
-    .stat-card {
-      background: #fff;
-      border: 1.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 1.25rem;
-      box-shadow: 4px 4px 0px var(--green-soft);
+    .stat-pill-box {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      text-align: center;
     }
-    .stat-card h3 {
+    .stat-pill-box h3 {
       font-family: 'Anton', sans-serif;
-      font-size: 2.1rem;
-      color: var(--ink);
+      font-size: 2rem;
       line-height: 1.1;
-      margin-bottom: 0.25rem;
+      color: var(--ink);
     }
-    .stat-card p {
-      font-size: 0.8rem;
-      font-weight: 600;
+    .stat-pill-box p {
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 0.2rem;
     }
 
     /* Sections */
     section {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 3.5rem 6%;
+      padding: 4rem 6%;
     }
-    .section-header {
-      margin-bottom: 2rem;
+    .section-header-center {
+      text-align: center;
+      margin-bottom: 2.5rem;
     }
-    .section-pill {
-      display: inline-block;
-      background: var(--green);
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 0.5rem;
-    }
-    .section-header h2 {
+    .section-header-center h2 {
       font-family: 'Anton', sans-serif;
-      font-size: 2.6rem;
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
       text-transform: uppercase;
       letter-spacing: 0.01em;
-      line-height: 1.05;
-      margin-bottom: 0.4rem;
+      line-height: 1;
+      margin-bottom: 0.5rem;
     }
-    .section-header p {
+    .section-header-center p {
       color: var(--muted);
       font-size: 0.95rem;
+      max-width: 620px;
+      margin: 0 auto;
     }
 
     /* Filter Pills */
@@ -265,102 +420,96 @@
       display: flex;
       gap: 0.6rem;
       flex-wrap: wrap;
-      margin-bottom: 1.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
     }
     .filter-btn {
-      padding: 0.45rem 1.05rem;
+      padding: 0.45rem 1.1rem;
       border-radius: 999px;
-      border: 1.5px solid var(--ink);
-      background: #fff;
+      border: 1px solid var(--ink);
+      background: var(--surface);
       color: var(--ink);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       cursor: pointer;
       transition: all 0.15s;
     }
     .filter-btn.active, .filter-btn:hover {
-      background: var(--green);
-      box-shadow: 3px 3px 0px var(--ink);
+      background: var(--ink);
+      color: #fff;
     }
 
-    /* Selected Works Grid */
-    .grid {
+    /* "MY WORK INCLUDES" 3-Column Clean Editorial Cards */
+    .work-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
     }
-    .card {
-      background: #fff;
-      border: 1.5px solid var(--ink);
-      border-radius: 16px;
-      overflow: hidden;
+    .work-card {
+      background: transparent;
       display: flex;
       flex-direction: column;
+    }
+    .work-thumb {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      margin-bottom: 1rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
       transition: transform 0.2s, box-shadow 0.2s;
     }
-    .card:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: 7px 7px 0px var(--green);
+    .work-card:hover .work-thumb {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
     }
-    .card img {
+    .work-thumb img {
       width: 100%;
-      height: 220px;
+      height: 100%;
       object-fit: cover;
-      border-bottom: 1.5px solid var(--ink);
-      background: #f4f4f5;
+      display: block;
     }
-    .card-body {
-      padding: 1.35rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .card-tag {
-      display: inline-block;
-      align-self: flex-start;
-      background: var(--green-soft);
-      color: var(--ink);
+    .work-kicker {
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.65rem;
-    }
-    .card h3 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      margin-bottom: 0.5rem;
-      line-height: 1.3;
-    }
-    .card p {
-      font-size: 0.88rem;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      margin-bottom: 1.25rem;
-      flex: 1;
+      margin-bottom: 0.25rem;
     }
-    .card-link {
-      font-size: 0.82rem;
+    .work-card h3 {
+      font-size: 1.02rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.45rem;
+      line-height: 1.3;
+    }
+    .work-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+      flex: 1;
+    }
+    .work-link {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--ink);
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      border-bottom: 2px solid var(--green);
+      border-bottom: 2px solid var(--folder-peach);
       align-self: flex-start;
       padding-bottom: 2px;
     }
-    .card-link:hover {
-      background: var(--green);
+    .work-link:hover {
+      background: var(--folder-peach);
     }
 
-    /* Published Articles Archive (Placed above Posters) */
+    /* Published Articles Archive (Above Designed Posters) */
     .article-controls {
       display: flex;
       justify-content: space-between;
@@ -370,24 +519,21 @@
       margin-bottom: 1.25rem;
     }
     .article-search {
-      padding: 0.55rem 1rem;
-      border: 1.5px solid var(--ink);
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--ink);
       border-radius: 999px;
       font-family: inherit;
       font-size: 0.85rem;
       min-width: 260px;
-      background: #fff;
+      background: var(--surface);
       outline: none;
     }
-    .article-search:focus {
-      box-shadow: 3px 3px 0px var(--green);
-    }
     .article-archive-box {
-      background: #fff;
-      border: 1.5px solid var(--ink);
-      border-radius: 16px;
-      box-shadow: 6px 6px 0px var(--green-soft);
-      max-height: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+      max-height: 500px;
       overflow-y: auto;
     }
     .article-row {
@@ -395,18 +541,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      padding: 0.9rem 1.25rem;
-      border-bottom: 1px solid var(--grid-line);
+      padding: 0.9rem 1.35rem;
+      border-bottom: 1px solid var(--border-soft);
       text-decoration: none;
       color: var(--ink);
       transition: background 0.15s;
     }
-    .article-row:last-child {
-      border-bottom: none;
-    }
-    .article-row:hover {
-      background: var(--green-soft);
-    }
+    .article-row:last-child { border-bottom: none; }
+    .article-row:hover { background: var(--bg-blush); }
     .article-title-wrap {
       display: flex;
       align-items: center;
@@ -414,8 +556,9 @@
       flex: 1;
     }
     .article-num {
+      font-family: 'Space Mono', monospace;
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--muted);
       min-width: 24px;
     }
@@ -426,26 +569,27 @@
     .article-badges {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       flex-shrink: 0;
     }
     .type-pill {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      border: 1px solid var(--ink);
-      background: #fff;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
     }
     .type-pill.long {
-      background: var(--green);
+      background: var(--folder-pink);
+      border-color: var(--ink);
     }
     .date-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
       color: var(--muted);
-      min-width: 72px;
+      min-width: 68px;
       text-align: right;
     }
 
@@ -453,41 +597,40 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 1.25rem;
+      gap: 1.35rem;
     }
     .poster-item {
-      background: #fff;
-      border: 1.5px solid var(--ink);
-      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
       overflow: hidden;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
       transition: transform 0.2s, box-shadow 0.2s;
       display: flex;
       flex-direction: column;
     }
     .poster-item:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: 6px 6px 0px var(--green);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 26px rgba(0,0,0,0.09);
     }
     .poster-item img {
       width: 100%;
       aspect-ratio: 4/5;
       object-fit: cover;
       display: block;
-      background: #f4f4f5;
     }
     .poster-caption {
       padding: 0.75rem 0.9rem;
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink);
-      border-top: 1.5px solid var(--ink);
-      background: #fff;
+      border-top: 1px solid var(--border-soft);
     }
     .poster-caption span {
       display: block;
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--muted);
       margin-top: 0.15rem;
     }
@@ -497,7 +640,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 15, 15, 0.92);
+      background: rgba(26, 24, 24, 0.92);
       z-index: 999;
       justify-content: center;
       align-items: center;
@@ -508,17 +651,17 @@
     .lightbox img {
       max-width: 90%;
       max-height: 80vh;
-      border: 2px solid #fff;
-      border-radius: 12px;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
     }
     .lightbox-title {
-      background: var(--green);
+      background: var(--bg-cream);
       color: var(--ink);
       font-weight: 800;
-      padding: 0.45rem 1.2rem;
+      padding: 0.45rem 1.25rem;
       border-radius: 999px;
       margin-top: 1rem;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
     .lightbox-close {
       position: absolute;
@@ -537,11 +680,11 @@
       gap: 2rem;
     }
     .list-box {
-      background: #fff;
-      border: 1.5px solid var(--ink);
-      border-radius: 16px;
-      padding: 1.75rem;
-      box-shadow: 6px 6px 0px var(--green-soft);
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.85rem;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.03);
     }
     .list-box h3 {
       font-family: 'Anton', sans-serif;
@@ -550,17 +693,17 @@
       letter-spacing: 0.02em;
       margin-bottom: 1.25rem;
       padding-bottom: 0.65rem;
-      border-bottom: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--border-soft);
     }
     .item { margin-bottom: 1.15rem; }
     .item:last-child { margin-bottom: 0; }
     .item-title { font-weight: 800; font-size: 0.95rem; }
     .item-meta {
       display: inline-block;
-      background: var(--green-soft);
-      font-size: 0.75rem;
+      background: var(--bg-blush);
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.15rem 0.6rem;
+      padding: 0.15rem 0.65rem;
       border-radius: 999px;
       margin: 0.25rem 0;
     }
@@ -571,20 +714,26 @@
       background: var(--ink);
       color: #fff;
       text-align: center;
-      padding: 3.5rem 6%;
+      padding: 4rem 6%;
       margin-top: 2rem;
-      border-top: 2px solid var(--ink);
+    }
+    footer .footer-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: var(--folder-pink);
+      line-height: 1;
+      margin-bottom: 0.25rem;
     }
     footer h2 {
       font-family: 'Anton', sans-serif;
-      font-size: 2.5rem;
+      font-size: 2.6rem;
       text-transform: uppercase;
       letter-spacing: 0.02em;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
     }
     footer p {
-      color: #d4d4d8;
-      margin-bottom: 1.5rem;
+      color: #cfc9c9;
+      margin-bottom: 1.75rem;
       font-size: 0.95rem;
     }
     .footer-links {
@@ -594,25 +743,26 @@
       flex-wrap: wrap;
     }
     .footer-links a {
-      background: var(--green);
+      background: var(--bg-cream);
       color: var(--ink);
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.85rem;
-      padding: 0.55rem 1.25rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.6rem 1.35rem;
       border-radius: 999px;
       transition: transform 0.15s;
     }
     .footer-links a:hover {
       transform: translateY(-2px);
+      background: var(--folder-green);
     }
 
-    @media (max-width: 768px) {
-      .hero { grid-template-columns: 1fr; padding-top: 2.5rem; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .two-col { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .hero, .about-inner, .two-col { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
-      .portrait-frame { transform: none; max-width: 340px; margin: 0 auto; }
       .article-row { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
       .article-badges { width: 100%; justify-content: space-between; }
     }
@@ -622,202 +772,267 @@
 
   <!-- Navigation -->
   <nav>
-    <a href="#" class="logo">Syahira.</a>
+    <a href="#" class="logo">NURUL SYAHIRA AFZANIZAM</a>
     <ul class="nav-links">
-      <li><a href="#work">Selected Work</a></li>
+      <li><a href="#work">My Work</a></li>
       <li><a href="#articles">Articles (60)</a></li>
-      <li><a href="#posters">Posters (22)</a></li>
-      <li><a href="#leadership">Leadership</a></li>
-      <li><a href="#credentials">Certificates</a></li>
+      <li><a href="#posters">Posters (20)</a></li>
+      <li><a href="#leadership">Credentials</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 
-  <!-- Cover Hero Section -->
+  <!-- Hero Section (Matching Reference Cover Layout) -->
   <header class="hero">
-    <div>
-      <h1 class="cover-title">CREATIVE<br>PORTFOLIO</h1>
-      <div class="name-pill">NURUL SYAHIRA AFZANIZAM</div>
-      <div class="subtitle-line">FINAL-YEAR JOURNALISM STUDENT FROM UITM</div>
-      <p class="hero-bio">
-        Multimedia storyteller, data-driven infographic designer, and student executive leader (Vice President I, SMFKPM 26/27). Bridging investigative journalism with high-impact visual design and web deployment.
+    <div class="hero-left">
+      <div class="title-stack">
+        <span class="script-overlay">Creative</span>
+        <h1 class="display-title">PORTFOLIO</h1>
+      </div>
+      <p class="hero-tagline">
+        Final-year Journalism portfolio showcasing viral editorial writing, data-driven infographics, web development, and creative leadership.
       </p>
-      <div class="btn-group">
-        <a href="#articles" class="btn btn-primary">Read Published Articles</a>
-        <a href="#posters" class="btn btn-accent">View 22 Posters</a>
+      <a href="#contact" class="selection-cta">LET'S CONNECT</a>
+
+      <!-- Minimal Social Icon Row -->
+      <div class="social-row">
+        <a href="https://www.instagram.com/p/DHUXDpjPO6F/" target="_blank" title="Instagram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+        <a href="https://linkedin.com/in/nurul-syahira-afzanizam" target="_blank" title="LinkedIn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <a href="https://story.motherhood.com.my/blog/skibidi-toilet-syndrome-kids/" target="_blank" title="Published Articles">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        </a>
+        <a href="mailto:afzanotazfa@gmail.com" title="Email">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        </a>
       </div>
     </div>
 
-    <div class="portrait-frame">
-      <img src="assets/SYAHIRA_01.jpg" alt="Nurul Syahira Afzanizam" />
-      <span class="sticker-tag">UiTM Shah Alam • FCMS</span>
+    <!-- Right: Portrait Framed with Desktop Folders -->
+    <div class="folder-stage">
+      <a href="#articles" class="os-folder f-top-left">
+        <div class="folder-shape"></div>
+        <span class="folder-label">articles_01</span>
+      </a>
+      <a href="#posters" class="os-folder f-top-right">
+        <div class="folder-shape"></div>
+        <span class="folder-label">posters_02</span>
+      </a>
+      <a href="#work" class="os-folder f-bot-left">
+        <div class="folder-shape"></div>
+        <span class="folder-label">infographics_03</span>
+      </a>
+      <a href="#leadership" class="os-folder f-bot-right">
+        <div class="folder-shape"></div>
+        <span class="folder-label">leadership_04</span>
+      </a>
+
+      <div class="portrait-card">
+        <img src="assets/SYAHIRA_01.jpg" alt="Nurul Syahira Afzanizam" />
+      </div>
+
+      <div class="folder-caption-row">
+        <span>NURUL SYAHIRA AFZANIZAM</span>
+        <svg class="pixel-cursor" viewBox="0 0 24 24" fill="#ffffff" stroke="#1a1818" stroke-width="1.8">
+          <path d="M9 2v9.5l-2.8-2.8a1.8 1.8 0 0 0-2.5 2.5l6.8 6.8c1.1 1.1 2.6 1.7 4.2 1.7h2.3c2.8 0 5-2.2 5-5v-4.2a1.5 1.5 0 0 0-3 0v1.5h-.5V9.5a1.5 1.5 0 0 0-3 0v2h-.5V8.5a1.5 1.5 0 0 0-3 0v3h-.5V2a1.5 1.5 0 0 0-3 0z"/>
+        </svg>
+      </div>
     </div>
   </header>
 
-  <!-- Key Metrics -->
-  <div class="stats">
-    <div class="stats-grid">
-      <div class="stat-card">
+  <!-- Band 2: Retro Browser Window + Script Intro -->
+  <div class="about-band">
+    <div class="about-inner">
+      <div class="browser-window">
+        <div class="browser-bar">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <div class="browser-body">
+          <img src="assets/SYAHIRA_14.jpg" alt="Syahira Vice President I SMFKPM" />
+        </div>
+      </div>
+
+      <div class="about-text">
+        <h2>Hi, I'm Syahira!</h2>
+        <p>
+          <strong>Journalism student &amp; visual storyteller</strong> passionate about turning complex topics into readable stories, scroll-stopping infographics, and cohesive digital campaigns.
+        </p>
+        <p>
+          I specialize in <strong>editorial feature writing, data visualization, social media direction, and web deployment</strong>—currently serving as Vice President I of SMFKPM UiTM Shah Alam (26/27) with 162 articles written and a viral piece reaching <strong>215,300+ organic reads</strong>.
+        </p>
+
+        <div class="brand-bar">
+          <span>MOTHERHOOD.COM.MY</span>
+          <span>SHAH ALAM TIMES</span>
+          <span>SASARAN 99</span>
+          <span>SMFKPM UITM</span>
+          <span>NEWSCAMP 7.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Metrics Strip -->
+    <div class="stats-strip">
+      <div class="stat-pill-box">
         <h3>215K+</h3>
-        <p>Organic Reads on Single Viral Article</p>
+        <p>Viral Article Reads</p>
       </div>
-      <div class="stat-card">
-        <h3>162</h3>
-        <p>Articles Written (60 Published Live)</p>
+      <div class="stat-pill-box">
+        <h3>60 / 162</h3>
+        <p>Articles Published</p>
       </div>
-      <div class="stat-card">
-        <h3>3.55</h3>
-        <p>CGPA (3x Dean's List Award)</p>
+      <div class="stat-pill-box">
+        <h3>3.64</h3>
+        <p>CGPA (3x Dean's List)</p>
       </div>
-      <div class="stat-card">
-        <h3>22+</h3>
-        <p>Faculty Posters & Campaigns</p>
+      <div class="stat-pill-box">
+        <h3>20+</h3>
+        <p>Designed Posters</p>
       </div>
     </div>
   </div>
 
-  <!-- Selected Creative Works -->
+  <!-- Band 3: "MY WORK INCLUDES" -->
   <section id="work">
-    <div class="section-header">
-      <span class="section-pill">01 • Featured Projects</span>
-      <h2>Selected Creative Works</h2>
-      <p>Curated highlights across viral digital journalism, editorial spreads, data visualization, and web development.</p>
+    <div class="section-header-center">
+      <h2>MY WORK INCLUDES</h2>
+      <p>Featured case studies spanning viral digital journalism, public health infographics, magazine spreads, and web development.</p>
     </div>
 
     <div class="filters" id="work-filters">
       <button class="filter-btn active" onclick="filterWork('all', this)">All Works</button>
-      <button class="filter-btn" onclick="filterWork('journalism', this)">Journalism & Editorial</button>
-      <button class="filter-btn" onclick="filterWork('design', this)">Infographics & Branding</button>
-      <button class="filter-btn" onclick="filterWork('web', this)">Web & Events</button>
+      <button class="filter-btn" onclick="filterWork('journalism', this)">Journalism &amp; Editorial</button>
+      <button class="filter-btn" onclick="filterWork('design', this)">Infographics &amp; Branding</button>
+      <button class="filter-btn" onclick="filterWork('web', this)">Web &amp; Events</button>
     </div>
 
-    <div class="grid" id="work-grid">
-      <!-- Project 1: Viral Article -->
-      <article class="card" data-category="journalism">
-        <img src="assets/SKIBIDI.png" alt="Skibidi Toilet Syndrome Article" />
-        <div class="card-body">
-          <span class="card-tag">Viral Digital Journalism • 215,316 Reads</span>
-          <h3>Skibidi Toilet Syndrome in Kids – What Parents Need to Know</h3>
-          <p>Researched and authored an SEO-driven parenting explainer for Motherhood.com.my during my Enlinea Sdn Bhd internship, generating over 215K organic views.</p>
-          <a href="https://story.motherhood.com.my/blog/skibidi-toilet-syndrome-kids/" target="_blank" class="card-link">Read Live Article →</a>
+    <div class="work-grid" id="work-grid">
+      <!-- Project 1 -->
+      <article class="work-card" data-category="journalism">
+        <div class="work-thumb">
+          <img src="assets/SYAHIRA_05.png" alt="Skibidi Toilet Syndrome Article" />
         </div>
+        <span class="work-kicker">Digital Journalism • 215,316 Reads</span>
+        <h3>Viral Parenting Explainer (Motherhood.com.my)</h3>
+        <p>Researched and authored an SEO-driven feature on "Skibidi Toilet Syndrome in Kids" during my Enlinea Sdn Bhd internship (Dec 2025), generating 215K+ organic reads.</p>
+        <a href="https://story.motherhood.com.my/blog/skibidi-toilet-syndrome-kids/" target="_blank" class="work-link">Read Live Article →</a>
       </article>
 
-      <!-- Project 2: Organ Donation Infographic -->
-      <article class="card" data-category="design">
-        <img src="assets/SAT POSTERSSYAHIRA - INFOGRAFIKDERMA ORGAN.png" alt="Ilusi 16,000 Ikrar Infographic" />
-        <div class="card-body">
-          <span class="card-tag">Data Journalism • Shah Alam Times</span>
-          <h3>Ilusi 16,000 Ikrar: Ke Mana Perginya Penderma Organ Selangor?</h3>
-          <p>Translated Dewan Negeri Selangor healthcare statistics into a high-contrast social media visual explainer highlighting medical criteria and family consent policies (May 2026).</p>
-          <a href="https://www.instagram.com/p/DX0lAqOkpd7/" target="_blank" class="card-link">View on Instagram →</a>
+      <!-- Project 2 -->
+      <article class="work-card" data-category="design">
+        <div class="work-thumb">
+          <img src="assets/SAT POSTERSSYAHIRA - INFOGRAFIKDERMA ORGAN.png" alt="Ilusi 16,000 Ikrar Infographic" />
         </div>
+        <span class="work-kicker">Data Journalism • Shah Alam Times</span>
+        <h3>Ilusi 16,000 Ikrar: Penderma Organ Selangor</h3>
+        <p>Translated Dewan Negeri Selangor healthcare statistics into a high-contrast visual explainer unpacking medical criteria and family consent policies (May 2026).</p>
+        <a href="https://www.instagram.com/p/DX0lAqOkpd7/" target="_blank" class="work-link">View on Instagram →</a>
       </article>
 
-      <!-- Project 3: Hantavirus Infographic -->
-      <article class="card" data-category="design">
-        <img src="assets/SAT POSTERSSYAHIRA - INFOGRAFIKHANTAVIRUS.png" alt="Memahami Hantavirus Infographic" />
-        <div class="card-body">
-          <span class="card-tag">Public Health Visual • Shah Alam Times</span>
-          <h3>Memahami Hantavirus: Gejala & Cara Pencegahan</h3>
-          <p>Synthesized World Health Organization (WHO) guidelines into an accessible public awareness infographic detailing transmission, symptom timelines, and prevention (May 2026).</p>
-          <a href="https://www.instagram.com/p/DY6N4hQy9SD/" target="_blank" class="card-link">View on Instagram →</a>
+      <!-- Project 3 -->
+      <article class="work-card" data-category="design">
+        <div class="work-thumb">
+          <img src="assets/SAT POSTERSSYAHIRA - INFOGRAFIKHANTAVIRUS.png" alt="Memahami Hantavirus Infographic" />
         </div>
+        <span class="work-kicker">Public Health Visual • Shah Alam Times</span>
+        <h3>Memahami Hantavirus: Gejala &amp; Pencegahan</h3>
+        <p>Synthesized World Health Organization (WHO) guidelines into a mobile-friendly public awareness infographic covering transmission, symptom timelines, and prevention (May 2026).</p>
+        <a href="https://www.instagram.com/p/DY6N4hQy9SD/" target="_blank" class="work-link">View on Instagram →</a>
       </article>
 
-      <!-- Project 4: Sasaran Magazine -->
-      <article class="card" data-category="journalism">
-        <img src="assets/SILENT SCROLLING_ WHY WE CARE ONLINE, NOT OFFLINE - SYAHIRASILENT SCROLLING.png" alt="Sasaran Magazine 99th Edition" />
-        <div class="card-body">
-          <span class="card-tag">Print & Digital Magazine • Sasaran 99th Ed.</span>
-          <h3>Silent Scrolling & Film Symbolism Features</h3>
-          <p>Served as Journalist & Photo Editor for UiTM's flagship publication—authoring two feature spreads ("Silent Scrolling" & "The Weight of Silence in Schindler's List") and curating PSA layouts.</p>
-          <a href="https://online.fliphtml5.com/iopkd/zewh/#p=122" target="_blank" class="card-link">Flip to Page 122 →</a>
+      <!-- Project 4 -->
+      <article class="work-card" data-category="journalism">
+        <div class="work-thumb">
+          <img src="assets/SILENT SCROLLING_ WHY WE CARE ONLINE, NOT OFFLINE - SYAHIRASILENT SCROLLING.jpg" alt="Sasaran Magazine 99th Edition" />
         </div>
+        <span class="work-kicker">Print &amp; Digital Layout • Sasaran 99th Ed.</span>
+        <h3>Editorial Features &amp; Photo Curation</h3>
+        <p>Journalist &amp; Photo Editor for UiTM's flagship magazine—authoring two feature spreads ("Silent Scrolling" &amp; "The Weight of Silence in Schindler's List") and editing PSA layouts.</p>
+        <a href="https://online.fliphtml5.com/iopkd/zewh/#p=122" target="_blank" class="work-link">Flip to Page 122 →</a>
       </article>
 
-      <!-- Project 5: NewsCamp 7.0 Website -->
-      <article class="card" data-category="web">
-        <img src="assets/IMG_1948.jpg" alt="NewsCamp 7.0 Web & Design" />
-        <div class="card-body">
-          <span class="card-tag">Web Development & Branding • NewsCamp 7.0</span>
-          <h3>Publication Website & Event Merchandise</h3>
-          <p>Led the Website Department to code and deploy the official NewsCamp 7.0 publication site via VS Code, GitHub, and Netlify, alongside designing event posters and merchandise.</p>
-          <a href="#credentials" class="card-link">View Role Details →</a>
+      <!-- Project 5 -->
+      <article class="work-card" data-category="web">
+        <div class="work-thumb">
+          <img src="assets/IMG_1948.jpg" alt="NewsCamp 7.0 Web & Design" />
         </div>
+        <span class="work-kicker">Web Development • NewsCamp 7.0</span>
+        <h3>Publication Website &amp; Event Merch</h3>
+        <p>Led the Website Department to code and deploy the official NewsCamp 7.0 publication site via VS Code, GitHub, and Netlify alongside event poster and merchandise design.</p>
+        <a href="#leadership" class="work-link">View Credentials →</a>
       </article>
 
-      <!-- Project 6: SMFKPM & MEDCOMM Social Media -->
-      <article class="card" data-category="design">
-        <img src="assets/HEAD OF MULTIMEDIA AND PUBLICITY.png" alt="SMFKPM Multimedia Exco" />
-        <div class="card-body">
-          <span class="card-tag">Social Media Direction • SMFKPM & MEDCOMM</span>
-          <h3>Faculty Visual Identity & Event Campaigns</h3>
-          <p>Directed 20+ official Instagram graphics, reels, and event photography across flagship faculty programs including JPeF, MassRec Fiesta, Fresh2Refresh, and Commlympic.</p>
-          <a href="https://www.instagram.com/p/DHUXDpjPO6F/" target="_blank" class="card-link">Explore SMFKPM Feed →</a>
+      <!-- Project 6 -->
+      <article class="work-card" data-category="design">
+        <div class="work-thumb">
+          <img src="assets/SYAHIRA_10.jpg" alt="SMFKPM Multimedia Exco" />
         </div>
+        <span class="work-kicker">Social Media Direction • SMFKPM &amp; MEDCOMM</span>
+        <h3>Faculty Campaigns &amp; Visual Branding</h3>
+        <p>Directed 20+ official Instagram graphics, reels, and event photography across flagship programs including JPeF, MassRec Fiesta, Fresh2Refresh, and Commlympic.</p>
+        <a href="https://www.instagram.com/p/DHUXDpjPO6F/" target="_blank" class="work-link">Explore Feed →</a>
       </article>
     </div>
   </section>
 
-  <!-- Published Articles Archive (Placed directly above Designed Posters) -->
-  <section id="articles">
-    <div class="section-header">
-      <span class="section-pill">02 • Editorial Archive • Enlinea Sdn Bhd (Motherhood.com.my)</span>
-      <h2>Published Articles Log (60 Live Features)</h2>
-      <p>Out of 162 total articles authored during my content writing internship (133 short-form & 29 long-form), 60 were selected for publication on Motherhood.com.my. Click any headline to read the live article.</p>
+  <!-- Published Articles Archive (Directly above Designed Posters) -->
+  <section id="articles" style="border-top: 1px solid var(--border-soft);">
+    <div class="section-header-center">
+      <h2>PUBLISHED ARTICLES LOG</h2>
+      <p>60 live articles published on Motherhood.com.my out of 162 written during my Enlinea Sdn Bhd internship (133 short-form, 29 long-form). Click any title to read.</p>
     </div>
 
     <div class="article-controls">
-      <div class="filters" id="article-filters" style="margin-bottom: 0;">
-        <button class="filter-btn active" onclick="filterArticles('all', this)">All Months</button>
+      <div class="filters" id="article-filters" style="margin-bottom: 0; justify-content: flex-start;">
+        <button class="filter-btn active" onclick="filterArticles('all', this)">All (60)</button>
         <button class="filter-btn" onclick="filterArticles('AUG', this)">August</button>
         <button class="filter-btn" onclick="filterArticles('SEPT', this)">September</button>
         <button class="filter-btn" onclick="filterArticles('OCT', this)">October</button>
         <button class="filter-btn" onclick="filterArticles('NOV', this)">November</button>
-        <button class="filter-btn" onclick="filterArticles('LONG', this)">Long-Form Only</button>
+        <button class="filter-btn" onclick="filterArticles('LONG', this)">Long-Form</button>
       </div>
-      <input type="text" id="article-search" class="article-search" placeholder="Search article headlines..." onkeyup="searchArticles()" />
+      <input type="text" id="article-search" class="article-search" placeholder="Search 60 published headlines..." onkeyup="searchArticles()" />
     </div>
 
-    <div class="article-archive-box" id="article-list">
-      <!-- Populated cleanly via JS array below -->
-    </div>
+    <div class="article-archive-box" id="article-list"></div>
   </section>
 
   <!-- Poster & Graphic Design Gallery -->
-  <section id="posters">
-    <div class="section-header">
-      <span class="section-pill">03 • Visual Archive</span>
-      <h2>Poster & Graphic Design Gallery</h2>
-      <p>Some of the original posters designed. Click any poster to view full size.</p>
+  <section id="posters" style="border-top: 1px solid var(--border-soft);">
+    <div class="section-header-center">
+      <h2>DESIGNED POSTERS</h2>
+      <p>20 original posters created for SMFKPM &amp; FCMS UiTM Shah Alam. Click any poster to inspect full size.</p>
     </div>
 
     <div class="filters" id="poster-filters">
-      <button class="filter-btn active" onclick="filterPosters('all', this)">All Posters (22)</button>
+      <button class="filter-btn active" onclick="filterPosters('all', this)">All Posters (20)</button>
       <button class="filter-btn" onclick="filterPosters('events', this)">Flagship Events</button>
-      <button class="filter-btn" onclick="filterPosters('announcements', this)">Academic & Announcements</button>
-      <button class="filter-btn" onclick="filterPosters('festive', this)">Festive & Commemorative</button>
-      <button class="filter-btn" onclick="filterPosters('misc', this)">Newscamp</button>
+      <button class="filter-btn" onclick="filterPosters('announcements', this)">Academic &amp; Announcements</button>
+      <button class="filter-btn" onclick="filterPosters('festive', this)">Festive &amp; Commemorative</button>
     </div>
 
     <div class="gallery-grid" id="poster-grid">
       <!-- Flagship Events -->
       <div class="poster-item" data-poster-cat="events" onclick="openLightbox(this)">
         <img src="assets/MAIN POSTER MAJLIS APRESIASI 26.png" alt="Main Poster Majlis Apresiasi 26" />
-        <div class="poster-caption">Majlis Apresiasi 2026<span>Main Event Poster</span></div>
+        <div class="poster-caption">Majlis Apresiasi 26<span>Main Event Poster</span></div>
       </div>
       <div class="poster-item" data-poster-cat="events" onclick="openLightbox(this)">
         <img src="assets/AUDITION MASSREC FIESTA.png" alt="Audition MassRec Fiesta" />
-        <div class="poster-caption">MassRec Fiesta Poster<span>Event Recruitment Poster</span></div>
+        <div class="poster-caption">MassRec Fiesta Audition<span>Event Recruitment Poster</span></div>
       </div>
       <div class="poster-item" data-poster-cat="events" onclick="openLightbox(this)">
         <img src="assets/MASSREC FIESTA RECAP.png" alt="MassRec Fiesta Recap" />
-        <div class="poster-caption">MassRec Fiesta Recap Poster<span>Post-Event Highlights</span></div>
+        <div class="poster-caption">MassRec Fiesta Recap<span>Post-Event Highlights</span></div>
       </div>
       <div class="poster-item" data-poster-cat="events" onclick="openLightbox(this)">
         <img src="assets/MULPUB F2R.png" alt="Multimedia & Publicity Fresh2Refresh" />
-        <div class="poster-caption">Fresh2Refresh (F2R)<span>Multimedia & Publicity</span></div>
+        <div class="poster-caption">Fresh2Refresh (F2R)<span>Multimedia &amp; Publicity</span></div>
       </div>
       <div class="poster-item" data-poster-cat="events" onclick="openLightbox(this)">
         <img src="assets/FEED SMFKPM 25 26.png" alt="Feed SMFKPM 25/26" />
@@ -863,17 +1078,17 @@
       </div>
       <div class="poster-item" data-poster-cat="announcements" onclick="openLightbox(this)">
         <img src="assets/EXIT SURVERY DAN SUFO.png" alt="Exit Survey dan SUFO" />
-        <div class="poster-caption">Exit Survey & SUFO<span>Course Evaluation Notice</span></div>
+        <div class="poster-caption">Exit Survey &amp; SUFO<span>Course Evaluation Notice</span></div>
       </div>
       <div class="poster-item" data-poster-cat="announcements" onclick="openLightbox(this)">
         <img src="assets/PERINGATAN EXIT SURVEY DAN SUFO.png" alt="Peringatan Exit Survey dan SUFO" />
-        <div class="poster-caption">Peringatan Exit Survey & SUFO<span>Final Reminder Graphic</span></div>
+        <div class="poster-caption">Peringatan Exit Survey &amp; SUFO<span>Final Reminder Graphic</span></div>
       </div>
 
       <!-- Festive & Commemorative -->
       <div class="poster-item" data-poster-cat="festive" onclick="openLightbox(this)">
         <img src="assets/PESTA KAAMATAN DAN HARI GAWAI.png" alt="Pesta Kaamatan dan Hari Gawai" />
-        <div class="poster-caption">Kaamatan & Hari Gawai<span>Cultural Celebration Poster</span></div>
+        <div class="poster-caption">Kaamatan &amp; Hari Gawai<span>Cultural Celebration Poster</span></div>
       </div>
       <div class="poster-item" data-poster-cat="festive" onclick="openLightbox(this)">
         <img src="assets/SALAM NUZUL AL-QURAN.png" alt="Salam Nuzul Al-Quran" />
@@ -887,16 +1102,6 @@
         <img src="assets/SELAMAT MENYAMBUT HARI WESAK.png" alt="Selamat Menyambut Hari Wesak" />
         <div class="poster-caption">Selamat Menyambut Hari Wesak<span>Festive Greeting Poster</span></div>
       </div>
-
-        <!-- Miscellaneous / Newscamp -->
-        <div class="poster-item" data-poster-cat="misc" onclick="openLightbox(this)">
-          <img src="assets/FEED NEWSCAMP 7.0.png" alt="NewsCamp 7.0 Poster" />
-          <div class="poster-caption">NewsCamp 7.0 Event Committee Feed<span>Official Event Committee Feed</span></div>
-        </div>
-        <div class="poster-item" data-poster-cat="misc" onclick="openLightbox(this)">
-          <img src="assets/BACK.png" alt="NewsCamp 7.0 Poster" />
-          <div class="poster-caption">NewsCamp 7.0 TShirt Design<span>Official Event Tshirt Design</span></div>
-        </div>
     </div>
   </section>
 
@@ -908,29 +1113,27 @@
   </div>
 
   <!-- Leadership & Verified Certificates -->
-  <section id="leadership">
-    <div class="section-header">
-      <span class="section-pill">04 • Track Record</span>
-      <h2>Leadership & Verified Credentials</h2>
-      <p>Executive student governance, event direction, and official recognitions.</p>
+  <section id="leadership" style="border-top: 1px solid var(--border-soft);">
+    <div class="section-header-center">
+      <h2>LEADERSHIP &amp; CREDENTIALS</h2>
+      <p>Executive student governance, event direction, and official certificates.</p>
     </div>
 
     <div class="two-col">
-      <!-- Executive & Event Leadership -->
       <div class="list-box">
-        <h3>Executive & Event Roles</h3>
+        <h3>Executive &amp; Event Roles</h3>
         <div class="item">
           <div class="item-title">Vice President I (Timbalan Presiden I)</div>
           <div class="item-meta">SMFKPM UiTM Shah Alam • 2026/2027 Session</div>
-          <div class="item-desc">Primary liaison between Student Affairs (HEP) and FCMS students; oversees the Multimedia & Publicity Exco and advises flagship programs like Commlympic 26.</div>
+          <div class="item-desc">Primary liaison between Student Affairs (HEP) and FCMS students; oversees the Multimedia &amp; Publicity Exco and advises flagship programs like Commlympic 26.</div>
         </div>
         <div class="item">
-          <div class="item-title">Head of Multimedia & Publicity Exco</div>
+          <div class="item-title">Head of Multimedia &amp; Publicity Exco</div>
           <div class="item-meta">SMFKPM UiTM Shah Alam • 2025/2026 Session (2 Terms)</div>
           <div class="item-desc">Led visual branding, promotional content, and lead event photography across 8+ faculty-wide programs (JPeF, MassRec Fiesta, MassCommight, Majlis Apresiasi).</div>
         </div>
         <div class="item">
-          <div class="item-title">Assistant Project Director & Broadcast Switcher</div>
+          <div class="item-title">Assistant Project Director &amp; Broadcast Switcher</div>
           <div class="item-meta">Fresh2Refresh (SMFKPM) • 2025 – 2026</div>
           <div class="item-desc">Co-directed faculty orientation planning, supervised publicity, and operated live multi-camera switching for online broadcasts.</div>
         </div>
@@ -941,16 +1144,15 @@
         </div>
       </div>
 
-      <!-- Verified Certificates & Honors -->
       <div class="list-box" id="credentials">
-        <h3>Verified Certificates & Honors</h3>
+        <h3>Verified Certificates &amp; Honors</h3>
         <div class="item">
           <div class="item-title">Official Executive Appointment: Timbalan Presiden I</div>
           <div class="item-meta">Majlis Tertinggi SMFKPM • Session 2026/2027</div>
           <div class="item-desc">Certified appointment to the highest student executive council at the Faculty of Communication and Media Studies.</div>
         </div>
         <div class="item">
-          <div class="item-title">Certificate of Appreciation: Head of Multimedia & Publicity</div>
+          <div class="item-title">Certificate of Appreciation: Head of Multimedia &amp; Publicity</div>
           <div class="item-meta">MASSREC FIESTA 2026 • Jan 9, 2026</div>
           <div class="item-desc">Awarded for leading event publicity, visual assets, and photography coverage.</div>
         </div>
@@ -960,14 +1162,14 @@
           <div class="item-desc">Managed official correspondence and administrative operations for the faculty's "Best Program" (Program Terbaik) winner.</div>
         </div>
         <div class="item">
-          <div class="item-title">Delegate: Konvensyen Siswa Komunikasi & Media (ComMeCon)</div>
+          <div class="item-title">Delegate: Konvensyen Siswa Komunikasi &amp; Media (ComMeCon)</div>
           <div class="item-meta">UiTM Cawangan Melaka • June 13–14, 2025</div>
           <div class="item-desc">Represented UiTM Shah Alam in inter-campus Mass Communication discussions and certificate design.</div>
         </div>
         <div class="item">
           <div class="item-title">Academic Excellence: Dean's List Award (Anugerah Dekan)</div>
-          <div class="item-meta">UiTM Shah Alam (Sem 1, 2 & 4) & KPM Indera Mahkota (Sem 1–6)</div>
-          <div class="item-desc">Consistent academic distinction alongside executive student leadership (Degree CGPA: 3.55 | Diploma CGPA: 3.74).</div>
+          <div class="item-meta">UiTM Shah Alam (Sem 1, 2 &amp; 4) &amp; KPM Indera Mahkota (Sem 1–6)</div>
+          <div class="item-desc">Consistent academic distinction alongside executive student leadership (Degree CGPA: 3.64 | Diploma CGPA: 3.74).</div>
         </div>
       </div>
     </div>
@@ -975,7 +1177,8 @@
 
   <!-- Footer / Contact -->
   <footer id="contact">
-    <h2>Let's Create Something Meaningful.</h2>
+    <div class="footer-script">Let's Connect</div>
+    <h2>CREATE SOMETHING MEANINGFUL</h2>
     <p>Open to editorial, multimedia journalism, content strategy, and creative production opportunities.</p>
     <div class="footer-links">
       <a href="mailto:afzanotazfa@gmail.com">afzanotazfa@gmail.com</a>
@@ -1097,11 +1300,10 @@
       renderArticles();
     }
 
-    // Initial render of all 60 published articles
     renderArticles();
 
     function filterWork(category, btnElement) {
-      const cards = document.querySelectorAll('#work-grid .card');
+      const cards = document.querySelectorAll('#work-grid .work-card');
       const buttons = document.querySelectorAll('#work-filters .filter-btn');
 
       buttons.forEach(btn => btn.classList.remove('active'));

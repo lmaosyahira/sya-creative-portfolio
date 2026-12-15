@@ -91,24 +91,26 @@
       align-items: center;
     }
 
+    /* Fixed Title Stack so "Creative" sits cleanly above "PORTFOLIO" */
     .title-stack {
       position: relative;
       display: inline-block;
       margin-bottom: 1rem;
-      padding-top: 1.2rem;
+      padding-top: 2.6rem;
     }
 
     .script-overlay {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(3rem, 5.5vw, 4.4rem);
+      font-size: clamp(3.1rem, 5.6vw, 4.4rem);
       color: var(--ink);
       position: absolute;
-      top: -0.35rem;
-      left: 0.35rem;
-      transform: rotate(-7deg);
+      top: -0.45rem;
+      left: 0.25rem;
+      transform: rotate(-6deg);
       z-index: 2;
       pointer-events: none;
-      text-shadow: 2px 2px 0px var(--bg-cream);
+      line-height: 1;
+      text-shadow: 2px 2px 0px var(--bg-cream), -1px -1px 0px var(--bg-cream);
     }
 
     .display-title {
@@ -195,9 +197,9 @@
     /* Hero Right: Desktop Folder Collage Portrait */
     .folder-stage {
       position: relative;
-      max-width: 360px;
+      max-width: 375px;
       margin: 0 auto;
-      padding: 1.5rem;
+      padding: 1.5rem 1.75rem 0.5rem;
     }
     .portrait-card {
       background: #cfe3f7;
@@ -249,39 +251,43 @@
       font-size: 0.65rem;
       font-weight: 700;
       margin-top: 4px;
-      background: rgba(255,255,255,0.85);
-      padding: 1px 5px;
+      background: rgba(255,255,255,0.92);
+      padding: 1px 6px;
       border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
 
-    .f-top-left { top: 0; left: -6px; }
+    .f-top-left { top: 0; left: -2px; }
     .f-top-left .folder-shape { background: var(--folder-pink); }
 
-    .f-top-right { top: 6px; right: -8px; }
+    .f-top-right { top: 6px; right: -4px; }
     .f-top-right .folder-shape { background: var(--folder-peach); }
 
-    .f-bot-left { bottom: 38px; left: -14px; }
+    /* Raised bottom folders so they stay above the name caption */
+    .f-bot-left { bottom: 64px; left: -10px; }
     .f-bot-left .folder-shape { background: var(--folder-blue); }
 
-    .f-bot-right { bottom: 32px; right: -12px; }
+    .f-bot-right { bottom: 60px; right: -8px; }
     .f-bot-right .folder-shape { background: var(--folder-green); }
 
     .folder-caption-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 0.35rem;
-      margin-top: 0.85rem;
+      gap: 0.4rem;
+      margin-top: 1.25rem;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       position: relative;
+      z-index: 4;
     }
     .pixel-cursor {
       width: 22px;
       height: 22px;
-      transform: translateY(4px);
+      transform: translateY(3px);
+      flex-shrink: 0;
     }
 
     /* Band 2: About Me (Retro Browser Window + Script Intro) */
@@ -709,6 +715,40 @@
     }
     .item-desc { font-size: 0.86rem; color: var(--muted); }
 
+    /* Floating Back-to-Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 90;
+      background: var(--bg-cream);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.55rem 1.05rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 4px 4px 0px var(--ink);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s, background 0.15s;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .back-to-top:hover {
+      background: var(--folder-green);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
     /* Footer */
     footer {
       background: var(--ink);
@@ -765,6 +805,7 @@
       .nav-links { display: none; }
       .article-row { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
       .article-badges { width: 100%; justify-content: space-between; }
+      .back-to-top { bottom: 1.15rem; right: 1.15rem; }
     }
   </style>
 </head>
@@ -1188,6 +1229,9 @@
     </div>
   </section>
 
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" onclick="scrollToTop()" title="Back to top">↑ Top</button>
+
   <!-- Footer / Contact -->
   <footer id="contact">
     <div class="footer-script">Let's Connect</div>
@@ -1200,7 +1244,7 @@
     </div>
   </footer>
 
-  <!-- Interactive Filtering, Article Archive & Lightbox Scripts -->
+  <!-- Interactive Filtering, Article Archive, Lightbox & Back-to-Top Scripts -->
   <script>
     const publishedArticles = [
       // AUGUST
@@ -1357,6 +1401,20 @@
 
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('open');
+    }
+
+    /* Back to Top Visibility & Scroll */
+    const backToTopBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
 </body>
